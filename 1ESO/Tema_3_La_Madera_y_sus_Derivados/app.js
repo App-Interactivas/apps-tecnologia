@@ -19,6 +19,7 @@
  };
  if(listView){
   root.innerHTML=`<section class="hero"><div><p class="eyebrow">Tema 3 · 1.º ESO</p><h1>La madera y sus derivados</h1><p class="stage-intro">Observa, compara y decide. Cuatro estaciones para comprender los materiales que proceden de los árboles.</p><div class="chips"><span class="chip">4 apps</span><span class="chip">40 retos</span><span class="chip">Individual o pareja</span></div></div><div class="hero-art">${V.visual('trunk')}</div></section><section class="grid" aria-label="Actividades del tema">${apps.map(a=>`<a class="card" href="./${a.file}"><small>${esc(a.id)} · ${esc(a.time)}</small><h2>${esc(a.title)}</h2><div class="visual">${V.visual({A1:'trunk',A2:'process',A3:'boards',A4:'case'}[a.id])}</div><p>${esc(a.intro)}</p><span class="arrow">Abrir actividad →</span></a>`).join('')}</section><section class="panel resource"><h2>Del árbol al papel</h2><p>En el recurso propuesto por el profesor, observa una materia prima, una transformación y un producto. Compara lo observado con el esquema trabajado en clase.</p><a class="button" href="https://www.youtube.com/watch?v=_IRHM_EPjnY&amp;t=284s" target="_blank" rel="noopener noreferrer">Vídeo sobre la fabricación del papel ↗</a></section>`;
+  root.insertAdjacentHTML("beforeend",'<section class="panel resource"><h2>Lecturas y materiales del tema</h2><p>Continúa la aventura y utiliza la ficha indicada por tu profesor.</p><a class="button" href="../../assets/recursos/1ESO/t3/comic/index.html">Cómic y preguntas</a><a class="button secondary" href="../../assets/recursos/1ESO/t3/ficha-alumnado.pdf">Ficha del alumnado</a></section>');
   return;
  }
  const key='madera-pdi-v2-'+app.id,legacyKey='madera-pendiente-'+app.id;
@@ -100,6 +101,14 @@
   }else{
    $('explore').innerHTML=`<h2>Define antes de elegir</h2><div class="explore-layout"><div class="visual">${V.visual('case')}</div><div><p>Necesitamos una caja de tarjetas. Su material depende de la función y de las condiciones de uso.</p><label class="field" for="need">¿Qué quieres comprobar?<select id="need"><option value="prototype">Forma de un prototipo rápido</option><option value="lasting">Una solución duradera de interior</option><option value="outside">Uso expuesto a lluvia</option></select></label><p id="decisionInfo" class="lab-result" aria-live="polite">El cartón recuperado en buen estado puede servir para probar la forma y las medidas.</p></div></div><h3>Así se justifica una elección</h3><p>Para esta función elijo este material por esta propiedad, teniendo en cuenta esta limitación y esta medida de ahorro.</p><p class="muted">No hay un material que sea el mejor para todos los casos. El ejemplo no sustituye las pruebas de una pieza real.</p>`;
   }
+  const hotelApplication={
+   A1:'Observa un retal destinado a tu módulo. Describe la veta, la rectitud y los defectos visibles. Explica qué propiedad importa para su función y qué dato necesitas comprobar antes de utilizarlo.',
+   A2:'Revisa las formas y medidas de los retales disponibles. Relaciónalas con las piezas de tu croquis y compara dos distribuciones antes de cortar. Distingue las operaciones ya realizadas de las que quedan para el taller.',
+   A3:'Compara el canto de los materiales disponibles para el módulo. Distingue chapas, partículas y fibras. El cartón permite ensayar el encaje con un prototipo; para el uso previsto del hotel hay que comprobar las condiciones del producto concreto.',
+   A4:'Lleva este razonamiento al módulo del hotel: define función, medidas, uniones y exposición a la humedad. Compara dos recortes y justifica una propiedad útil, una limitación y una medida de ahorro.'
+  };
+  $('explore').insertAdjacentHTML('beforeend',`<section class="resource hotel-application"><h3>Aplica lo aprendido al hotel de insectos</h3><p>${hotelApplication[app.id]}</p><p class="muted">Práctica sin nota. Utiliza el croquis o el registro del proyecto para explicar tu decisión. Esta exploración no envía calificación.</p></section>`);
+
  }
 
   function readAnswer(q){if(q.type==='choice'){const x=document.querySelector('input[name="answer"]:checked');return x?Number(x.value):null;}if(q.type==='number')return $('numeric').value;return q.fields.map((_,i)=>$('f'+i).value);}

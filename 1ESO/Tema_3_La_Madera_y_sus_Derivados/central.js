@@ -27,7 +27,7 @@
   return {id:student.id,tema:'Tema 3 La madera y sus derivados',actividad:result.activity,puntuacion:result.score,maximo:10,
    submissionId:result.submissionId,requestId:registroId,registroId,
    evidencia:JSON.stringify({retos:result.records,pistas:result.hints,intentos:result.records.map(()=>1),descuentoConsejos:result.records.reduce((s,r)=>s+(r.hintDeduction||0),0),modo_prueba:student.modo_prueba===true}),
-   detalle:JSON.stringify({submissionId:result.submissionId,registroId,inicio:result.startedAt,fin:result.finishedAt,titulo:result.title,appVersion:'madera-pdi-nx01-20261104',urlOrigen:result.url,modo_prueba:student.modo_prueba===true})};
+   detalle:JSON.stringify({submissionId:result.submissionId,registroId,inicio:result.startedAt,fin:result.finishedAt,titulo:result.title,appVersion:'madera-hotel-20261130',urlOrigen:result.url,modo_prueba:student.modo_prueba===true})};
  }
  async function submitOne(endpoint,result,student,fetcher){
   const data=await request(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload(result,student))},fetcher);
