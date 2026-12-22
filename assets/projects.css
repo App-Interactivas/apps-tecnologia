@@ -1,0 +1,25 @@
+/* Tres accesos con las mismas columnas y anchura que los temas. */
+.cards>.course-hubs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.course-hubs>.card{grid-column:auto;min-width:0;min-height:214px;align-self:stretch}
+.course-hubs .card-button,.course-hubs .game-opener{display:flex;flex-direction:column;height:100%;width:100%;padding:0;text-align:left;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.course-hubs .comic-card .comic-layout,.course-hubs .comic-card.open .comic-opener .comic-layout{display:flex;flex-direction:column;height:100%;width:100%}
+.course-hubs .card .thumb,.course-hubs .comic-card .thumb.comic-mosaic{height:124px;min-height:124px;max-height:124px;width:100%;aspect-ratio:auto;flex-shrink:0;border-right:0;border-bottom:1px solid var(--line,#d8e3ec)}
+.course-hubs .thumb img,.course-hubs .thumb svg{display:block;width:100%;height:100%;object-fit:contain}
+.course-hubs .card .summary{padding:14px 17px;min-height:138px;flex:1;width:100%;box-sizing:border-box}
+.course-hubs .card .summary h3{font-size:1.07rem;margin:4px 0 7px}
+.course-hubs .card .summary p{font-size:.82rem;line-height:1.45;margin:0 0 8px}
+.course-hubs .card .summary .num{font-size:.66rem}
+.course-hubs #projects-card .thumb img{object-fit:cover}
+.hub-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(980px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border:1px solid #d8e3ec;border-top:5px solid var(--accent,#148a8d);border-radius:20px;background:#f8fbfe;color:#233047;box-shadow:0 24px 80px #10253c44;overflow:auto}
+.hub-dialog::backdrop{background:#17263a55;backdrop-filter:blur(2px)}
+.hub-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;background:#fff;border-bottom:1px solid #e0e9f1}
+.hub-dialog-top h2{margin:5px 0 0;font-size:1.4rem}
+.hub-dialog-top .num{font-size:.72rem;color:var(--accent,#148a8d);font-weight:750}
+.hub-dialog-top button{padding:10px 14px;border:1px solid #cbdce9;border-radius:10px;background:white;color:#24445f;font:inherit;font-size:.85rem;cursor:pointer}
+.hub-dialog-body{padding:24px}.hub-empty{margin:0;line-height:1.6}
+.project-collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-collection>.card:only-child{grid-column:1/-1;max-width:520px}
+.hub-dialog #comic-details{display:block;padding:0;border:0}
+.hub-dialog [hidden]{display:none!important}
+@media(max-width:850px){.cards>.course-hubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards>.course-hubs{grid-template-columns:1fr}.course-hubs .card .summary{min-height:0}.project-collection{grid-template-columns:1fr}.hub-dialog-body{padding:18px}.hub-dialog-top{padding:16px 18px}}
