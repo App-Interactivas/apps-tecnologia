@@ -19,8 +19,33 @@ body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSy
  const root=document.getElementById('pageRoot');
  const panel=document.querySelector('#projectsDialog .hub-dialog-body');
  const control=window.PortalControl;
- if(!root || !panel || !control)return;
- const empty=panel.querySelector('.hub-empty');
+ if(!root || !panel)return;
+ const dialog=panel.closest('dialog');
+ const empty=panel.querySelector('.hub-empty') || document.createElement('div');
+ empty.className='pdi-access';
+ empty.innerHTML='<p style="margin:0 0 14px">Para consultar los materiales del profesorado, activa el modo docente.</p><button type="button" style="border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;color:white;background:#1d4ed8;cursor:pointer">Acceso docente</button><p role="status" style="margin-bottom:0"></p>';
+ const access=empty.querySelector('button'),status=empty.querySelector('[role="status"]');
+ const edit=document.getElementById('editBtn'),opener=document.querySelector('#projects-card button');
+ if(!empty.isConnected)panel.append(empty);
+ if(!control||!edit||!opener){access.disabled=true;status.textContent='El control docente no se ha cargado. Recarga la página.';return}
+ let resume=false;
+ function cancelResume(){resume=false}
+ document.getElementById('cancel')?.addEventListener('click',cancelResume);
+ const modal=document.getElementById('modal');
+ modal?.addEventListener('keydown',e=>{if(e.key==='Escape')cancelResume()});
+ modal?.addEventListener('click',e=>{if(e.target===modal)cancelResume()});
+ access.addEventListener('click',async()=>{
+   access.disabled=true;status.textContent='Comprobando conexión…';
+   try{
+    await control.ensureReady();
+    status.textContent='';
+    if(!dialog.open || !empty.isConnected)return;
+    resume=true;
+    dialog.close();
+    edit.click();
+   }catch(error){status.textContent=error.message||'No se pudo conectar. Inténtalo otra vez.'}
+   finally{access.disabled=false}
+ });
  const card=document.createElement('article');
  card.style.cssText='padding:clamp(16px,4vw,30px);border:1px solid #bfdbfe;border-radius:20px;background:linear-gradient(120deg,#eff6ff,#fff)';
  card.innerHTML='<span class="num">2.ª evaluación · Taller</span><h3 style="margin:8px 0;font-size:1.45rem;color:#153458">Mi primera vivienda</h3><p style="line-height:1.5;margin:0 0 18px">Diseño y construcción de una casa de cartón con techo desmontable. Reto opcional de protección frente a inundaciones.</p><a target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 18px;border-radius:12px;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700">Paquete docente ↗</a><p style="font-size:.9rem;margin:10px 0 0">El índice se abre en otra pestaña con tu cuenta de Google.</p>';
@@ -31,6 +56,7 @@ body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSy
    if(empty)empty.remove();
    link.href='https://script.google.com/macros/s/AKfycbzNmGyY_Pz5ekHb9jfzgh7E_mSPIfnTQpH9tRsVx4C5jVClms1dHbXK0tp09XHk3U1l/exec';
    if(!card.isConnected)panel.prepend(card);
+   if(resume){resume=false;if(!dialog.open)opener.click();link.focus()}
   }else{
    link.removeAttribute('href');
    card.remove();
