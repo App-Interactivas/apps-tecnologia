@@ -7,7 +7,7 @@
  row.classList.add('course-hubs');row.setAttribute('aria-label','Proyectos, Cómic y Juego del curso');
  if(!row.parentNode)main.prepend(row);
  const projectCards=[...main.querySelectorAll('.project-card')];
- const icon='<img src="'+new URL('projects-card.webp',document.currentScript.src).href+'" alt="Proyectos de tecnología: casa de cartón, puente de madera y herramientas" loading="eager">';
+ const icon='<img src="'+new URL('projects-card-v2.webp',document.currentScript.src).href+'" alt="Proyectos de tecnología: casa de cartón, puente de madera y herramientas" loading="eager">';
  function createCard(id,title,description,art){
   const card=document.createElement('article');card.id=id;card.className='card hub-card';
   card.innerHTML='<button class="card-button hub-opener" type="button" aria-haspopup="dialog" aria-expanded="false"><div class="thumb">'+art+'</div><div class="summary"><span class="num">Recursos del curso</span><h3>'+title+'</h3><p>'+description+'</p><span class="expand-hint">Ver '+title.toLowerCase()+'</span></div></button>';
